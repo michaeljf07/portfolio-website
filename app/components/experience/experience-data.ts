@@ -1,19 +1,19 @@
 import { type Experience } from "./Experience";
 
 export const experienceData: Experience[] = [
-    // {
-    //     title: "AI Engineer Intern",
-    //     company: "AlphaSense",
-    //     company_url: "https://www.alpha-sense.com/",
-    //     company_logo: "/company_logos/alphasense.png",
-    //     location: "New York, NY",
-    //     dates: {
-    //         incoming: true,
-    //         start_date: "Jan 2027",
-    //         end_date: "April 2027",
-    //     },
-    //     summary: "Generative AI and market intelligence",
-    // },
+    {
+        title: "Forward Deployed Engineer intern",
+        company: "Capco",
+        company_url: "https://www.capco.com/",
+        company_logo: "/company_logos/capco.png",
+        location: "Toronot, ON",
+        dates: {
+            incoming: true,
+            start_date: "Jan 2027",
+            end_date: "April 2027",
+        },
+        summary: "Tech consulting, building software close to the end consumer",
+    },
     {
         title: "Founding Engineer",
         company: "Cache",

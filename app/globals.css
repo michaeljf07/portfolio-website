@@ -66,6 +66,31 @@ body {
     aspect-ratio: 4 / 1;
 }
 
+/* Scroll areas inside the locked frame: themed thumb, track blends into the page. */
+.scroll-area {
+    --thumb: color-mix(in srgb, var(--text-muted) 35%, transparent);
+    scrollbar-width: thin;
+    scrollbar-color: var(--thumb) transparent;
+}
+
+.scroll-area:hover {
+    --thumb: var(--text-muted);
+}
+
+/* Fallback for browsers without scrollbar-color (older Safari); Chromium ignores these when it is set. */
+.scroll-area::-webkit-scrollbar {
+    width: 8px;
+}
+
+.scroll-area::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.scroll-area::-webkit-scrollbar-thumb {
+    background: var(--thumb);
+    border-radius: 999px;
+}
+
 .tab-in {
     animation: tab-in 0.35s ease-out both;
 }

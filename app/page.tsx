@@ -14,7 +14,7 @@ export default function Home() {
     const hiddenExperience = experienceData.slice(VISIBLE_EXPERIENCES);
 
     return (
-        <div className="grid h-full content-start gap-12 md:grid-cols-[minmax(0,1.7fr)_minmax(280px,1fr)] md:gap-[clamp(32px,5vw,88px)]">
+        <div className="grid h-full content-start gap-12 md:grid-cols-[minmax(0,1.7fr)_minmax(280px,1fr)] md:grid-rows-[minmax(0,1fr)] md:gap-[clamp(32px,5vw,88px)]">
             <section
                 aria-labelledby="about-title"
                 className="grid items-start gap-6 sm:grid-cols-[clamp(140px,15vw,240px)_minmax(0,1fr)]">
@@ -101,7 +101,9 @@ export default function Home() {
                 </div>
             </section>
 
-            <section aria-labelledby="experience-title">
+            <section
+                aria-labelledby="experience-title"
+                className="scroll-area md:min-h-0 md:overflow-y-auto">
                 <h2 id="experience-title" className={labelClass}>
                     experience
                 </h2>

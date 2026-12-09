@@ -4,7 +4,6 @@ import Link from "next/link";
 import { education } from "@/app/components/about/education-data";
 import { experienceData } from "@/app/components/experience/experience-data";
 import ExperienceRow from "@/app/components/experience/Experience";
-import LastPlayed from "@/app/components/LastPlayed";
 
 const labelClass = "text-md text-text-muted mb-1";
 const VISIBLE_EXPERIENCES = 5;
@@ -29,9 +28,6 @@ export default function Home() {
                             className="object-cover"
                         />
                     </div>
-                    <Suspense>
-                        <LastPlayed />
-                    </Suspense>
                 </div>
 
                 <div className="grid gap-y-4 min-w-0 max-w-[62ch]">

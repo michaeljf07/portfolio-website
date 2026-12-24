@@ -1,9 +1,9 @@
-import { Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { education } from "@/app/components/about/education-data";
 import { experienceData } from "@/app/components/experience/experience-data";
 import ExperienceRow from "@/app/components/experience/Experience";
+import LastPlayed from "./components/LastPlayed";
 
 const labelClass = "text-md text-text-muted mb-1";
 const VISIBLE_EXPERIENCES = 5;
@@ -28,6 +28,7 @@ export default function Home() {
                             className="object-cover"
                         />
                     </div>
+                    <LastPlayed />
                 </div>
 
                 <div className="grid gap-y-4 min-w-0 max-w-[62ch]">
@@ -49,16 +50,16 @@ export default function Home() {
                                     className="font-bold underline underline-offset-4">
                                     Review My Therapy
                                 </Link>
-                                .
-                                {/* , and in January I&apos;m joining{" "}
+                                , and I&apos;m currently a Forward Deployed
+                                Engineer Intern at{" "}
                                 <Link
-                                    href="https://www.alpha-sense.com/"
+                                    href="https://www.capco.com/"
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     className="font-bold underline underline-offset-4">
-                                    AlphaSense
+                                    Capco
                                 </Link>{" "}
-                                in New York. */}
+                                in Toronto.
                             </p>
                             <p>
                                 When I&apos;m not in the terminal, you&apos;ll

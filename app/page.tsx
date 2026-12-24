@@ -1,5 +1,7 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { SITE_URL } from "@/lib/site";
 import { education } from "@/app/components/about/education-data";
 import { experienceData } from "@/app/components/experience/experience-data";
 import ExperienceRow from "@/app/components/experience/Experience";
@@ -8,12 +10,75 @@ import LastPlayed from "./components/LastPlayed";
 const labelClass = "text-md text-text-muted mb-1";
 const VISIBLE_EXPERIENCES = 5;
 
+export const metadata: Metadata = {
+    alternates: { canonical: "/" },
+};
+
+// Structured data so search engines can tie this site, and the profiles in
+// sameAs, to one person.
+const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "ProfilePage",
+            "@id": `${SITE_URL}/#profile`,
+            url: SITE_URL,
+            name: "Michael Ferreira | Software Engineer",
+            mainEntity: { "@id": `${SITE_URL}/#person` },
+        },
+        {
+            "@type": "Person",
+            "@id": `${SITE_URL}/#person`,
+            name: "Michael Ferreira",
+            url: SITE_URL,
+            image: `${SITE_URL}/headshots/headshot4.png`,
+            jobTitle: "Software Engineer",
+            alumniOf: [
+                {
+                    "@type": "CollegeOrUniversity",
+                    name: "University of Waterloo",
+                    url: "https://uwaterloo.ca",
+                },
+                {
+                    "@type": "CollegeOrUniversity",
+                    name: "Wilfrid Laurier University",
+                    url: "https://www.wlu.ca",
+                },
+            ],
+            address: {
+                "@type": "PostalAddress",
+                addressLocality: "Toronto",
+                addressRegion: "ON",
+                addressCountry: "CA",
+            },
+            sameAs: [
+                "https://linkedin.com/in/michael-j-ferreira",
+                "https://github.com/michaeljf07",
+                "https://x.com/michaeljfer",
+            ],
+        },
+        {
+            "@type": "WebSite",
+            "@id": `${SITE_URL}/#website`,
+            url: SITE_URL,
+            name: "Michael Ferreira",
+            publisher: { "@id": `${SITE_URL}/#person` },
+        },
+    ],
+};
+
 export default function Home() {
     const shownExperience = experienceData.slice(0, VISIBLE_EXPERIENCES);
     const hiddenExperience = experienceData.slice(VISIBLE_EXPERIENCES);
 
     return (
         <div className="grid h-full content-start gap-12 md:grid-cols-[minmax(0,1.7fr)_minmax(280px,1fr)] md:grid-rows-[minmax(0,1fr)] md:gap-[clamp(32px,5vw,88px)]">
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{
+                    __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+                }}
+            />
             <section
                 aria-labelledby="about-title"
                 className="grid items-start gap-6 sm:grid-cols-[clamp(140px,15vw,240px)_minmax(0,1fr)]">

@@ -3,7 +3,9 @@ import WorkExplorer from "@/app/components/projects/WorkExplorer";
 
 export const metadata: Metadata = {
     title: "Work",
-    description: "Projects built by Michael Ferreira.",
+    description:
+        "Projects by Michael Ferreira, including Review My Therapy, Vimy, Logstreamer, and a Japanese-English AI translator for macOS.",
+    alternates: { canonical: "/work" },
 };
 
 export default function WorkPage() {

@@ -3,6 +3,7 @@ import { Analytics } from "@vercel/analytics/react";
 import { DM_Sans, Lora } from "next/font/google";
 import NameMark from "@/app/components/NameMark";
 import SiteBar from "@/app/components/SiteBar";
+import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 import Link from "next/link";
 
@@ -17,12 +18,24 @@ const lora = Lora({
 });
 
 export const metadata: Metadata = {
+    metadataBase: new URL(SITE_URL),
     title: {
-        default: "Michael Ferreira | Portfolio",
+        default: "Michael Ferreira | Software Engineer",
         template: "%s | Michael Ferreira",
     },
     description:
-        "Portfolio website for Michael Ferreira, a software engineer and Waterloo/Laurier double degree student focused on full-stack, AI, and product engineering.",
+        "Michael Ferreira is a software engineer studying Computer Science at the University of Waterloo and Business at Wilfrid Laurier University.",
+    authors: [{ name: "Michael Ferreira", url: SITE_URL }],
+    creator: "Michael Ferreira",
+    openGraph: {
+        type: "website",
+        siteName: "Michael Ferreira",
+        locale: "en_CA",
+    },
+    twitter: {
+        card: "summary_large_image",
+        creator: "@michaeljfer",
+    },
 };
 
 // Runs before paint so a saved dark theme doesn't flash cream first.

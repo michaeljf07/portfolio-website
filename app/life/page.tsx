@@ -6,6 +6,7 @@ import { lifeSections } from "@/app/components/life/life-data";
 export const metadata: Metadata = {
     title: "Life",
     description: "A look at Michael Ferreira's interests outside of software.",
+    alternates: { canonical: "/life" },
 };
 
 export default function LifePage() {

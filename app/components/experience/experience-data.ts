@@ -6,7 +6,7 @@ export const experienceData: Experience[] = [
         company: "Capco",
         company_url: "https://www.capco.com/",
         company_logo: "/company_logos/capco.png",
-        location: "Toronot, ON",
+        location: "Toronto, ON",
         dates: {
             incoming: true,
             start_date: "Jan 2027",
